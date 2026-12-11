@@ -1,0 +1,142 @@
+---
+import Icon from '../Icon.astro';
+import { CONTACT } from '../../data/site';
+
+const mainPhone = CONTACT.phones[0];
+const subject = encodeURIComponent('Enquiry from niletechnaipa.com');
+---
+
+<section id="contact" class="contact on-dark" aria-labelledby="contact-heading">
+  <div class="container contact__grid">
+    <div class="stack-lg">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-heading">Talk to us about your trade mark, patent or design.</h2>
+      <p class="contact__sub">
+        Email is the quickest way to reach our office in Khartoum. Tell us the type of right, the
+        countries you are interested in, and any application or registration numbers you already
+        have.
+      </p>
+      <div class="contact__actions">
+        <a class="button" href={`mailto:${CONTACT.email}?subject=${subject}`}>
+          <Icon name="mail" />
+          Email us
+        </a>
+        <a class="button button--ghost" href={`tel:${mainPhone.tel}`}>
+          <Icon name="phone" />
+          Call {mainPhone.display}
+        </a>
+      </div>
+    </div>
+
+    <dl class="contact__details">
+      <div>
+        <dt>Email</dt>
+        <dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd>
+      </div>
+      <div>
+        <dt>Phone</dt>
+        <dd>{CONTACT.phones.map((p) => <a href={`tel:${p.tel}`}>{p.display}</a>)}</dd>
+      </div>
+      <div>
+        <dt>Post</dt>
+        <dd>
+          <address>{CONTACT.address.map((line) => <span>{line}</span>)}</address>
+        </dd>
+      </div>
+      <div>
+        <dt>Online</dt>
+        <dd>
+          <a href={CONTACT.linkedin} rel="noopener noreferrer" target="_blank">
+            LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--plum-800);
+    padding-block: var(--space-6);
+  }
+
+  .contact .eyebrow {
+    color: var(--lavender);
+  }
+
+  .contact__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 64rem) {
+    .contact__grid {
+      grid-template-columns: 1.3fr 1fr;
+      align-items: start;
+      gap: var(--space-6);
+    }
+  }
+
+  .contact h2 {
+    max-width: 20ch;
+  }
+
+  .contact__sub {
+    color: var(--color-on-primary-muted);
+    max-width: 52ch;
+  }
+
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .contact__details {
+    margin: 0;
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .contact__details {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .contact__details dt {
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+    color: var(--lavender);
+  }
+
+  .contact__details dd {
+    margin: 0.2rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .contact__details a {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .contact__details a:hover {
+    text-decoration: underline;
+  }
+
+  .contact__details address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+  }
+</style>

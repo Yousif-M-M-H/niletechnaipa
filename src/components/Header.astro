@@ -1,0 +1,192 @@
+---
+import Logo from '../assets/logo.svg?raw';
+import Icon from './Icon.astro';
+import { NAV } from '../data/site';
+
+const logoMarkup = Logo.replace('role="img" aria-label="Niletechna"', 'aria-hidden="true" focusable="false"');
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__logo" href="/#top" aria-label="Niletechna, back to top" translate="no">
+      <Fragment set:html={logoMarkup} />
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-nav-toggle
+    >
+      <Icon name="menu" class="nav-toggle__open" />
+      <Icon name="close" class="nav-toggle__close" />
+      <span class="visually-hidden">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main" data-nav>
+      <ul class="site-nav__list" role="list">
+        {
+          NAV.map((item) => (
+            <li>
+              <a class="site-nav__link" href={item.href} data-nav-link>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script is:inline src="/js/nav.js" defer></script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--white);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-h);
+    gap: var(--space-3);
+  }
+
+  .site-header__logo {
+    display: block;
+    color: var(--plum-700);
+    width: clamp(9rem, 7rem + 6vw, 11.5rem);
+    padding-block: 0.5rem;
+  }
+
+  .site-header__logo :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.25rem, 1.5vw, 1.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    color: var(--plum-900);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition:
+      color 200ms var(--ease-out),
+      border-color 200ms var(--ease-out);
+  }
+
+  .site-nav__link:hover {
+    color: var(--plum-700);
+    border-bottom-color: var(--lavender);
+  }
+
+  /* Set by /js/nav.js for the section currently on screen. */
+  .site-nav__link:global(.is-active) {
+    color: var(--plum-700);
+    border-bottom-color: var(--plum-700);
+  }
+
+  /* The last link (Contact) doubles as the call to action. */
+  @media (min-width: 48rem) {
+    .site-nav__list li:last-child .site-nav__link {
+      margin-left: 0.5rem;
+      padding-inline: 1.1rem;
+      border: 2px solid var(--plum-700);
+      border-radius: var(--radius);
+      background: var(--plum-700);
+      color: var(--white);
+      transition: background-color 200ms var(--ease-out);
+    }
+
+    .site-nav__list li:last-child .site-nav__link:hover {
+      background: var(--plum-900);
+      border-color: var(--plum-900);
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      margin-right: -0.5rem;
+      border: 0;
+      background: transparent;
+      color: var(--plum-700);
+      cursor: pointer;
+    }
+
+    .nav-toggle :global(svg) {
+      width: 28px;
+      height: 28px;
+    }
+
+    .nav-toggle :global(.nav-toggle__close),
+    .nav-toggle[aria-expanded='true'] :global(.nav-toggle__open) {
+      display: none;
+    }
+
+    .nav-toggle[aria-expanded='true'] :global(.nav-toggle__close) {
+      display: block;
+    }
+
+    .site-nav {
+      position: absolute;
+      inset: 100% 0 auto 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--color-rule);
+      box-shadow: 0 12px 24px -12px rgb(53 25 57 / 0.25);
+    }
+
+    /* Hidden only once JS has taken over, so the menu still works without JS. */
+    :global(.js) .site-nav:not(.is-open) {
+      display: none;
+    }
+
+    .site-nav__list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: var(--space-1) var(--gutter) var(--space-2);
+    }
+
+    .site-nav__link {
+      width: 100%;
+      min-height: 52px;
+      padding-inline: 0;
+      font-size: 1.1875rem;
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .site-nav__link:global(.is-active) {
+      border-bottom-color: var(--color-rule);
+      font-weight: 600;
+    }
+  }
+</style>

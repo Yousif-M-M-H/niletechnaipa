@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+tests/screenshots/
+.impeccable/
+.DS_Store
+.env
+.env.*
+brand-src/mockup-*.png
+review/
+
+# Internal working files: kept locally, not published
+.claude/
+brand-src/
+design-system/
+TODO.md
+skills-lock.json

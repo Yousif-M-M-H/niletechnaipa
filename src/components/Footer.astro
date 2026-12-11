@@ -1,0 +1,89 @@
+---
+import Logo from '../assets/logo.svg?raw';
+import { COMPANY, CONTACT } from '../data/site';
+
+const year = new Date().getFullYear();
+const logoMarkup = Logo.replace('role="img" aria-label="Niletechna"', 'aria-hidden="true" focusable="false"');
+---
+
+<footer class="site-footer on-dark">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="site-footer__logo" translate="no">
+        <Fragment set:html={logoMarkup} />
+      </span>
+      <p>
+        {`Trade mark, patent and industrial design agents in ${COMPANY.city}, ${COMPANY.country}, since ${COMPANY.founded}.`}
+      </p>
+    </div>
+    <ul class="site-footer__links" role="list">
+      <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+      <li><a href={`tel:${CONTACT.phones[0].tel}`}>{CONTACT.phones[0].display}</a></li>
+    </ul>
+  </div>
+  <div class="container">
+    <p class="site-footer__base">&copy; {year} Niletechna. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--plum-900);
+    color: var(--lavender);
+    padding-top: var(--space-5);
+    font-size: var(--step--1);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .site-footer__logo {
+    display: block;
+    width: 9rem;
+    color: var(--white);
+    margin-bottom: var(--space-2);
+  }
+
+  .site-footer__logo :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  .site-footer__brand p {
+    max-width: 34ch;
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    text-decoration: underline;
+  }
+
+  .site-footer__base {
+    /* On the inner text, so the rule lines up with the content, not the gutter. */
+    max-width: none;
+    margin: var(--space-4) 0 0;
+    padding-block: var(--space-3);
+    border-top: 1px solid rgb(165 150 173 / 0.3);
+  }
+</style>

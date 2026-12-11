@@ -1,0 +1,323 @@
+/* Niletechna global styles.
+   Palette sampled from the client's logo and mockups. */
+
+:root {
+  /* Brand palette */
+  --plum-900: #351939; /* footer */
+  --plum-800: #48244d; /* contact band */
+  --plum-700: #522b58; /* primary brand */
+  --plum-400: #79607f; /* secondary text, rules */
+  --lavender: #a596ad; /* text on darkest plum, light rules */
+  --logo-indigo: #3e2d60; /* logo only */
+  --gray-50: #f6f6f6;
+  --white: #ffffff;
+
+  /* Semantic roles */
+  --color-bg: var(--white);
+  --color-surface: var(--gray-50);
+  --color-text: var(--plum-900);
+  --color-text-muted: var(--plum-400);
+  --color-primary: var(--plum-700);
+  --color-on-primary: var(--white);
+  --color-on-primary-muted: rgb(255 255 255 / 0.82);
+  --color-rule: #e4dfe6;
+  --color-focus: var(--plum-700);
+
+  /* Type */
+  --font-display: 'Jost Variable', 'Jost', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-body: 'Source Sans 3 Variable', 'Source Sans 3', 'Segoe UI', sans-serif;
+  --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-0: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --step-3: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --step-4: clamp(2.25rem, 1.7rem + 2.6vw, 3.75rem);
+
+  /* Space */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+
+  --container: 72rem;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --radius: 4px;
+  --header-h: 4.75rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--plum-700);
+  color: var(--white);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--plum-700);
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-4);
+}
+h2 {
+  font-size: var(--step-3);
+}
+h3 {
+  font-size: var(--step-1);
+}
+
+p {
+  margin: 0;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(82 43 88 / 0.15);
+}
+
+a {
+  color: var(--plum-700);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--white);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--space-6);
+}
+
+.section--surface {
+  background: var(--color-surface);
+}
+
+.on-dark {
+  color: var(--color-on-primary);
+}
+
+.on-dark h1,
+.on-dark h2,
+.on-dark h3 {
+  color: var(--white);
+}
+
+.on-dark a {
+  color: var(--white);
+}
+
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.stack > * + * {
+  margin-top: var(--space-2);
+}
+
+.stack-lg > * + * {
+  margin-top: var(--space-3);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid var(--plum-700);
+  border-radius: var(--radius);
+  background: var(--plum-700);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+
+.button:hover {
+  background: var(--plum-900);
+  border-color: var(--plum-900);
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--plum-700);
+}
+
+.button--ghost:hover {
+  background: var(--plum-700);
+  color: var(--white);
+}
+
+.on-dark .button {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--plum-800);
+}
+
+.on-dark .button:hover {
+  background: transparent;
+  color: var(--white);
+}
+
+.on-dark .button--ghost {
+  background: transparent;
+  color: var(--white);
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.on-dark .button--ghost:hover {
+  background: var(--white);
+  color: var(--plum-800);
+  border-color: var(--white);
+}
+
+.button svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+
+/* Text link with arrow */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.arrow-link svg {
+  width: 1.1em;
+  height: 1.1em;
+  transition: transform 200ms var(--ease-out);
+}
+
+.arrow-link:hover svg {
+  transform: translateX(4px);
+}
+
+.arrow-link:hover {
+  text-decoration: underline;
+}
+
+/* Section heading block: small label, heading, optional lead */
+.section-head {
+  max-width: 44rem;
+}
+
+.section-head > * + * {
+  margin-top: var(--space-2);
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--plum-400);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,129 @@
+---
+import '@fontsource-variable/jost/wght.css';
+import '@fontsource-variable/source-sans-3/wght.css';
+import '../styles/global.css';
+// Preloaded so headings and body text render in the brand fonts without a visible swap.
+import jostWoff2 from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
+import sourceSansWoff2 from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { CONTACT, COMPANY, SITE_URL } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path to an image under /public for social previews. */
+  ogImage?: string;
+}
+
+const { title, description, ogImage = '/og-image.png' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const fullTitle =
+  title === 'Home'
+    ? 'Niletechna | Intellectual property agents in Sudan since 1965'
+    : `${title} | Niletechna`;
+const ogImageUrl = new URL(ogImage, SITE_URL).href;
+
+const csp = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' mailto:",
+  'upgrade-insecure-requests',
+].join('; ');
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: COMPANY.name,
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon-512.png`,
+  foundingDate: String(COMPANY.founded),
+  email: CONTACT.email,
+  telephone: CONTACT.phones[0].tel,
+  address: {
+    '@type': 'PostalAddress',
+    postOfficeBoxNumber: '1292',
+    addressLocality: 'Khartoum',
+    postalCode: '11111',
+    addressCountry: 'SD',
+  },
+  sameAs: [CONTACT.linkedin],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href={jostWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sourceSansWoff2} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Niletechna" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Niletechna logo" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--plum-700);
+    color: var(--white);
+    font-family: var(--font-display);
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

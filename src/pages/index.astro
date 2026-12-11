@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import Services from '../components/sections/Services.astro';
+import About from '../components/sections/About.astro';
+import Contact from '../components/sections/Contact.astro';
+import { HERO_SIZES, getHeroImage } from '../data/hero';
+
+const description =
+  'Niletechna is a trade mark, patent and industrial design agent in Khartoum, Sudan, founded in 1965. The first Sudanese IP agent registered with ARIPO.';
+const hero = await getHeroImage();
+---
+
+<Base title="Home" description={description}>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/webp"
+    href={hero.src}
+    imagesrcset={hero.srcSet.attribute}
+    imagesizes={HERO_SIZES}
+    fetchpriority="high"
+  />
+  <Hero />
+  <Services />
+  <About />
+  <Contact />
+</Base>
