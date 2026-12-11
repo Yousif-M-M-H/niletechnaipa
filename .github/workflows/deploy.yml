@@ -21,7 +21,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      # npm ci trips over optional wasm packages missing from the lockfile on Linux (npm bug).
+      - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - name: Build and test
         run: npm test
