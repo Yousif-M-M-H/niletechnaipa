@@ -34,7 +34,8 @@ const csp = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' mailto:",
-  'upgrade-insecure-requests',
+  // No upgrade-insecure-requests: assets are same-origin and HTTPS is enforced by
+  // GitHub Pages. On plain HTTP before the certificate exists, it blocked every asset.
 ].join('; ');
 
 const organization = {
